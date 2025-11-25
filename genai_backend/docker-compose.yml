@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  backend:
+    build: .
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./:/app
+    ports:
+      - '8000:8000'
+  # Redis and Postgres can be added for production

@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.mat-toolbar.mat-primary { background: linear-gradient(90deg,#0ea5e9,#0369a1); }
+body { font-family: Inter, Roboto, Arial; }
+.card { @apply bg-white rounded-xl shadow p-4; }
+.text-muted { color: #6b7280; }
+.kpi-value { font-weight:700; font-size:1.25rem; }
