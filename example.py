@@ -57,14 +57,17 @@ class State(TypedDict):
 
 def call_model(state: State):
     response = model.invoke(state["messages"])
-    return {
-        "messages": [response],
-        "tool_called": state.get("tool_called", False) or bool(response.tool_calls)
-    }
+    return {"messages": [response]}          # <-- remove tool_called from here
+
+def run_tools(state: State):
+    # Run the tools, then latch tool_called = True
+    result = ToolNode(tools).invoke(state)
+    result["tool_called"] = True             # <-- set it AFTER tools run
+    return result
 
 def should_continue(state: State):
     last_message = state["messages"][-1]
-    # Route to tools only if there are tool calls AND we haven't done a tool round-trip yet
+    # Allow tool call only if tools haven't run yet
     if last_message.tool_calls and not state.get("tool_called", False):
         return "tools"
     return END
@@ -72,7 +75,7 @@ def should_continue(state: State):
 # Define Graph
 workflow = StateGraph(State)
 workflow.add_node("agent", call_model)
-workflow.add_node("tools", ToolNode(tools))
+workflow.add_node("tools", run_tools)
 
 workflow.add_edge(START, "agent")
 workflow.add_conditional_edges("agent", should_continue)
