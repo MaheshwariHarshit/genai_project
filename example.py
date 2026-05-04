@@ -62,7 +62,7 @@ def call_model(state: State):
 def run_tools(state: State):
     # Run the tools, then latch tool_called = True
     result = ToolNode(tools).invoke(state)
-    result["tool_called"] = True             # <-- set it AFTER tools run
+    result["tool_called"] = True
     return result
 
 def should_continue(state: State):
